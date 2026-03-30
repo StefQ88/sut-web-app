@@ -1,0 +1,115 @@
+@use "../utils/colors" as *;
+
+.controls-panel {
+    width: 100%;
+    font-size: .9rem;
+    background: rgba($terciary-color-hover, .8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background-clip: padding-box;
+    overflow: hidden;
+    margin-top: 2rem;
+
+
+    --key-size: clamp(22px, 2.4vw, 36px);
+    --key-radius: 6px;
+    --key-pad: 6px;
+    --gap-h: 8px;
+    --gap-v: 4px;
+
+    &__keys {
+        color: var(--module-color);
+    }
+
+    &__actions {
+        color: var(--module-color);
+    }
+
+    &__group {
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .10);
+        border-radius: 8px;
+        padding: .5rem;
+    }
+
+
+    &__keys {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--gap-v);
+    }
+
+    &__row {
+        display: flex;
+        justify-content: center;
+        gap: var(--gap-h);
+    }
+
+
+    &__action {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: var(--gap-h);
+        padding: .5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        span {
+            color: $color-white-secondary;
+            line-height: 1.25;
+        }
+    }
+
+
+    .key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--key-size);
+        height: var(--key-size);
+        flex: 0 0 var(--key-size);
+        padding: var(--key-pad);
+        border-radius: var(--key-radius);
+        box-sizing: border-box;
+        border: 1px solid var(--module-color);
+        white-space: nowrap;
+    }
+
+
+    .key--wide {
+        min-width: calc(var(--key-size) + 2 * var(--key-pad));
+        max-width: calc(var(--key-size) * 2.2);
+        height: var(--key-size);
+        padding-inline: calc(var(--key-pad) + 6px);
+        flex: 0 0 auto;
+    }
+
+
+
+    &__close {
+        position: absolute;
+        top: .5rem;
+        right: .5rem;
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 8px;
+        background: rgba($terciary-color-hover, .5);
+        color: $color-white;
+        font-size: 1.2rem;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: background .2s ease;
+
+        &:hover {
+            background: rgba($terciary-color-hover, .8);
+        }
+    }
+}

@@ -1,0 +1,99 @@
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+
+.room {
+  &__title {
+    text-align: center;
+  }
+
+  &__subtitle {
+    color: $primary-color;
+  }
+
+  &__subdesc {
+    margin-bottom: 1rem;
+    color: $color-white-secondary;
+  }
+
+
+  &__modules-card {
+    padding: clamp(1rem, 3vw, 2rem);
+    overflow: visible;
+  }
+
+
+  &__cta {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1.5rem;
+
+    .btn--wide {
+      align-self: flex-end;
+    }
+  }
+}
+
+.room__section--lead {
+  margin-bottom: 2rem;
+
+
+  .room__info {
+
+    box-shadow: none;
+    overflow: visible;
+    background-color: $strong-secondary-color;
+    color: $color-white-secondary;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+  }
+
+
+  .room__info--callout {
+    border-left: 4px solid $primary-color;
+  }
+
+
+  .room__lead {
+    margin: 0;
+    line-height: 1.55;
+    max-width: 84ch;
+  }
+
+
+  .room__info .card__content {
+    flex: 1 1 auto;
+  }
+}
+
+.module-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.module-grid__item {
+  flex: 0 0 340px;
+
+  max-width: 340px;
+  display: flex;
+  min-width: 0;
+
+}
+
+
+.card--module-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: visible;
+
+
+  .card__content,
+  .card__media {
+    min-width: 0;
+  }
+}

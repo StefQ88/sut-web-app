@@ -1,0 +1,65 @@
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+.loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 100%;
+}
+
+.loader__icon {
+    animation: spin 1.2s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader__text {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-top: 0.75rem;
+}
+
+.loader--sm .loader__icon {
+    width: 32px;
+    height: 32px;
+}
+
+.loader--md .loader__icon {
+    width: 56px;
+    height: 56px;
+}
+
+.loader--lg .loader__icon {
+    width: 80px;
+    height: 80px;
+}
+
+
+.overlay--blocking {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: $secondary-color;
+    z-index: 9999;
+}
+
+.overlay--within {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: $secondary-color;
+    z-index: 10;
+}

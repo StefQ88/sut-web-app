@@ -1,0 +1,30 @@
+@use "sass:list";
+@use "./colors" as *;
+
+
+@mixin module-vars($base, $light, $hover, $dark) {
+    --module-color: #{$base};
+    --module-color-light: #{$light};
+    --module-color-hover: #{$hover};
+    --module-color-dark: #{$dark};
+
+
+}
+
+$modules-colors: (
+    arado: ($primary-arado, $primary-arado-light, $primary-arado-hover, $primary-arado-dark),
+    disquera: ($primary-disquera, $primary-disquera-light, $primary-disquera-hover, $primary-disquera-dark),
+    siembra: ($primary-siembra, $primary-siembra-light, $primary-siembra-hover, $primary-siembra-dark),
+    riego: ($primary-riego, $primary-riego-light, $primary-riego-hover, $primary-riego-dark),
+    fitosanitario: ($primary-fitosanitario, $primary-fitosanitario-light, $primary-fitosanitario-hover, $primary-fitosanitario-dark),
+);
+
+
+@each $slug, $tuple in $modules-colors {
+    [data-module="#{$slug}"] {
+        @include module-vars(list.nth($tuple, 1),
+            list.nth($tuple, 2),
+            list.nth($tuple, 3),
+            list.nth($tuple, 4));
+    }
+}

@@ -1,0 +1,46 @@
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  @include create-container-width();
+}
+
+
+.container--fluid {
+  max-width: none;
+  padding-inline: 2rem
+}
+
+
+
+.container--pad-x-sm {
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+.container--pad-top-sm {
+  padding-top: .75rem;
+}
+
+.container--pad-top-md {
+  padding-top: 1.25rem;
+}
+
+.container--pad-top-lg {
+  padding-top: 2rem;
+}
+
+.container--full {
+  margin-top: 0;
+  padding-block: 0;
+  padding-inline: 1rem;
+
+
+  min-height: calc(100svh - var(--app-header-h, 64px));
+  display: grid;
+  place-items: center;
+}

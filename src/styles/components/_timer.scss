@@ -1,0 +1,75 @@
+@use "../utils/colors" as *;
+
+.timer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    padding: 14px 20px;
+    min-width: 180px;
+    height: 60px;
+
+    border-radius: 12px;
+    border: 1px solid var(--module-color);
+    background: rgba(0, 0, 0, .35);
+    backdrop-filter: blur(6px);
+
+    color: $color-white;
+    text-align: center;
+
+
+    .timer__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.1;
+        gap: 2px;
+    }
+
+    .timer__label {
+        font-size: clamp(0.7rem, 1vw, 0.9rem);
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        font-weight: 600;
+    }
+
+    .timer__value {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .5px;
+        font-weight: 800;
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        /* tamaño adaptable */
+    }
+
+
+    &.timer--sm {
+        padding: 9px 12px;
+        min-width: 140px;
+        height: 46px;
+
+        .timer__label {
+            font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+        }
+
+        .timer__value {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+        }
+    }
+
+    &.timer--lg {
+        padding: 16px 22px;
+        min-width: 220px;
+        height: 72px;
+
+        .timer__label {
+            font-size: clamp(0.8rem, 1.2vw, 1rem);
+        }
+
+        .timer__value {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+    }
+}

@@ -1,0 +1,246 @@
+@use "../utils/colors" as *;
+
+:root {
+  --field-h: 2.25rem;
+}
+
+
+.form {
+  width: 100%;
+  display: grid;
+  gap: 0.55rem;
+}
+
+
+.form__input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.form__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba($color-white, 0.9);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.05rem;
+}
+
+
+.form__input,
+.form__select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--field-h);
+  padding: 0 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba($color-white, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: $color-white;
+  font-size: 0.9rem;
+
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+
+  &::placeholder {
+    color: rgba($color-white, 0.45);
+    font-size: 0.75rem;
+    font-style: italic;
+  }
+
+  &:hover {
+    border-color: rgba($color-white, 0.18);
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: $primary-color;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba($primary-color, .18);
+  }
+
+  &:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+}
+
+
+.form__input {
+  line-height: calc(var(--field-h) - 2px);
+  padding-right: 2rem;
+
+  &--error {
+    border-color: $color-danger;
+    box-shadow: 0 0 0 3px rgba($color-danger, .14);
+  }
+}
+
+
+.form__select {
+  appearance: none;
+
+  &:focus-visible {
+    border-color: var(--module-color, $primary-color);
+    box-shadow: 0 0 0 3px rgba(var(--module-color-rgb, 39, 174, 96), .18);
+  }
+
+  option {
+    background: $secondary-color;
+    color: $color-white;
+  }
+
+  &--error {
+    border-color: $color-danger;
+    box-shadow: 0 0 0 3px rgba($color-danger, .14);
+  }
+}
+
+
+.form__helper {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba($primary-color, 0.6);
+  margin-top: 0.15rem;
+  line-height: 1.25;
+}
+
+.form__error {
+  display: block;
+  font-size: 0.75rem;
+  color: $color-danger;
+  margin-top: 0.15rem;
+  line-height: 1.25;
+}
+
+
+.form__input-group--checkbox {
+  margin-top: .25rem;
+  margin-bottom: 0.25rem;
+}
+
+.form__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: rgba($color-white, 0.9);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.form__checkbox {
+  appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+  border: 1.5px solid rgba($primary-color, 0.85);
+  background: transparent;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+
+  &:checked {
+    background: $primary-color;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 2.5px;
+      top: 0.5px;
+      width: 4px;
+      height: 7px;
+      border-right: 2px solid $color-white;
+      border-bottom: 2px solid $color-white;
+      transform: rotate(45deg);
+    }
+  }
+
+  &:hover {
+    border-color: $primary-color;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba($primary-color, .25);
+    border-color: $primary-color;
+  }
+}
+
+
+.form__control {
+  position: relative;
+  width: 100%;
+  min-height: var(--field-h);
+}
+
+.form__toggle-password {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.6rem;
+  margin: auto 0;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: rgba($color-white, .6);
+  padding: 0;
+
+  svg {
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: rgba($color-white, .95);
+  }
+}
+
+.form__control--float .form__toggle-password {
+  top: 0;
+  bottom: 0;
+  right: .6rem;
+  margin: auto 0;
+  z-index: 2;
+}
+
+.form__unit {
+  position: absolute;
+  right: .4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .85rem;
+  color: rgba($color-white, .65);
+  pointer-events: none;
+}
+
+
+.form__actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.6rem;
+}
+
+.form__server-error {
+  color: $color-danger;
+  font-size: .8rem;
+  margin-top: .4rem;
+}
+
+.form__server-success {
+  color: $color-success;
+}
+
+
+
+.auth-card .form__input,
+.auth-card .form__select {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba($color-white, 0.10);
+}

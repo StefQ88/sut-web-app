@@ -1,0 +1,191 @@
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--app-header-h, 64px));
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem;
+
+  &__card {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    overflow: hidden;
+    background: $strong-secondary-color;
+    min-height: 65vh;
+
+    .card__main {
+      height: 100%;
+    }
+
+    .card__content {
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+  }
+
+
+  &__grid {
+    flex: 1 1 auto;
+    height: 100%;
+    display: grid;
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+
+  &__sidebar,
+  &__content {
+    height: 100%;
+    min-height: 0;
+  }
+
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: $primary-linear;
+    padding: 2.5rem 2rem;
+  }
+
+
+  &__content {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2.5rem 3rem;
+  }
+
+  &__message {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+    color: $primary-color;
+  }
+}
+
+
+.user-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+
+  &__title {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  &__menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .8rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    color: $color-white-secondary;
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, .15);
+      transform: translateX(4px);
+    }
+  }
+
+  &__item--active {
+    background: $color-success;
+    box-shadow: inset 4px 0 0 #0c5810;
+  }
+}
+
+
+.accountSettings {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+
+
+  h3 {
+    margin: 0 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+    padding-bottom: .5rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  button {
+    margin-top: 1rem;
+    align-self: center;
+  }
+
+  .danger-text {
+    color: $color-danger;
+    margin-bottom: 1rem;
+  }
+}
+
+
+@media (max-width: 992px) {
+  .profile__grid {
+    gap: 1.25rem;
+  }
+
+  .profile__sidebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+  }
+
+  .user-sidebar__menu {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .profile__content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile {
+    padding: 2rem 1rem;
+  }
+
+  .user-sidebar__item {
+    padding: .6rem .8rem;
+    font-size: .9rem;
+  }
+}

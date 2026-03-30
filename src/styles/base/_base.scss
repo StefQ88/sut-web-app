@@ -1,0 +1,161 @@
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+
+  scroll-behavior: smooth;
+}
+
+:root {
+  --theory-offset: 64px;
+}
+
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: $secondary-color;
+  color: $color-white;
+
+  font-family: $font-primary, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.2px;
+
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-secondary, "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+
+  margin: 0.5rem 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+
+}
+
+h2 {
+  font-size: 1.5rem;
+
+}
+
+h3 {
+  font-size: 1.25rem;
+
+}
+
+h4 {
+  font-size: 1.125rem;
+
+}
+
+/* Títulos dentro de teoría */
+.theory h2,
+.theory h3 {
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+
+.theory [id] {
+  scroll-margin-top: var(--theory-offset);
+}
+
+
+p {
+  margin: 0;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+
+  &:visited {
+    color: $primary-color;
+  }
+
+  &:hover {
+    color: $primary-hover;
+    text-decoration: none;
+  }
+}
+
+
+label {
+  color: $color-white;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: $primary-color;
+}
+
+
+@media (min-width: 1200px) {
+  body {
+    font-size: 1.0625rem;
+
+  }
+
+  p {
+    line-height: 1.75;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+
+  }
+
+  h2 {
+    font-size: 1.75rem;
+
+  }
+
+  h3 {
+    font-size: 1.375rem;
+
+  }
+
+  h4 {
+    font-size: 1.125rem;
+
+  }
+}
+
+
+.kicker {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+  color: $color-white-secondary;
+}
+
+
+.theory .card-fit .fit-body>.text+.text {
+  margin-top: 0.85rem;
+}

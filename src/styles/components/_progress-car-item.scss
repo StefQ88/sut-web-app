@@ -1,0 +1,92 @@
+.progress-card-item {
+  //background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    transform: translateY(-6px);
+
+  }
+
+  .progress-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+      color: #f4f4f4;
+    }
+
+    .medalla-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .sin-medalla {
+      font-size: 0.8rem;
+      color: #e3e3e3;
+    }
+  }
+
+  .progress-card-body {
+    margin-top: .8rem;
+    color: #eaeaea;
+
+    p {
+      margin: 0.3rem 0;
+      font-size: 0.9rem;
+      color: #e1e1e1;
+
+      strong {
+        color: #fff;
+      }
+    }
+
+  }
+
+  /* colores temáticos translúcidos por modulo */
+  &.modulo-arado {
+    background: linear-gradient(180deg, #208B25, #263D27);
+  }
+
+  &.modulo-disquera {
+    background: linear-gradient(180deg, #B6761D, #413626);
+  }
+
+  &.modulo-siembra {
+    background: linear-gradient(180deg, #D6BA1C, #444029);
+  }
+
+  &.modulo-riego {
+    background: linear-gradient(180deg, #1D2A8F, #1E2135);
+  }
+
+  &.modulo-fitosanitario {
+    background: linear-gradient(180deg, #238A7F, #2B4643);
+  }
+
+  &.modulo-generic {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+@media (max-width: 768px) {
+  .progress-card-item {
+    padding: 1rem;
+
+    h3 {
+      font-size: 1rem;
+    }
+  }
+}

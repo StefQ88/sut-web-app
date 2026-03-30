@@ -1,0 +1,112 @@
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+
+.theory {
+    padding-bottom: 3rem;
+
+
+    .theory__section {
+        margin-block: 1.5rem 2rem;
+    }
+
+
+    .theory__h1,
+    .theory__h2,
+    .theory__subtitle {
+        color: var(--module-color, $primary-color);
+    }
+
+    .theory__h1 {
+        margin: 0 0 1rem;
+    }
+
+    .theory__h2 {
+        margin: 1rem 0;
+    }
+
+    .theory__subtitle {
+        margin: 0 0 .75rem;
+    }
+
+
+    .theory__intro {
+        color: $color-white-secondary;
+        margin-bottom: 1rem;
+    }
+
+
+    .theory__stack {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .theory__split {
+        display: grid;
+        grid-template-columns: clamp(360px, 40vw, 520px) minmax(380px, 1fr);
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    @media (max-width: map.get($grid-breakpoints, lg)) {
+        .theory__split {
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+    .theory__media img,
+    .card-fit .fit-media img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+
+    .card-fit {
+
+
+        .fit-grid {
+            display: grid;
+            grid-template-columns: clamp(360px, 40vw, 520px) minmax(380px, 1fr);
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: map.get($grid-breakpoints, lg)) {
+            .fit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fit-body {
+            max-inline-size: 560px;
+
+            .theory__subtitle {
+                color: var(--module-color);
+                margin: 0 0 .5rem;
+            }
+
+            .kicker,
+            .theory__intro {
+                color: $color-white-secondary;
+                margin: 0 0 .5rem;
+            }
+
+            >.text+.text {
+                margin-top: .85rem;
+            }
+        }
+    }
+
+
+
+
+    section .text+.grid,
+    section .text+.features {
+        margin-top: 1.25rem;
+    }
+}

@@ -1,0 +1,116 @@
+/* ===========================================
+   PANEL — FEEDBACK (solo estilos del bloque)
+   =========================================== */
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+.panel__feedback {
+    display: grid;
+    gap: .8rem;
+
+    &-title {
+        color: var(--module-color);
+    }
+
+    &-note {
+        color: $color-white-secondary;
+    }
+
+
+    &-status {
+        border-radius: .6rem;
+        padding: .9rem 1rem;
+        background: rgba($color-white, .03);
+        /* neutro, igual a otras cards internas */
+        outline: 1px solid rgba($color-white, .10);
+
+        &--ok {
+            outline-color: rgba($color-success, .28);
+        }
+
+        &--errors {
+            outline-color: rgba($color-danger, .28);
+            background: rgba($color-white, .03);
+        }
+    }
+
+    &-heading {
+        margin: 0 0 .55rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+
+    &-list {
+        display: grid;
+        gap: .6rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .5rem .75rem;
+        padding: .7rem .85rem;
+        border-radius: .5rem;
+        background: rgba($color-white, .03);
+        outline: 1px solid rgba($color-white, .08);
+    }
+
+
+    &-status--errors &-item {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            border-radius: .5rem 0 0 .5rem;
+            background: rgba($color-danger, .65);
+        }
+    }
+
+    &-action {
+        color: $color-white;
+        text-decoration: underline;
+        white-space: nowrap;
+        padding-inline: .25rem;
+    }
+
+    &-score {
+        margin-top: .5rem;
+        font-weight: 600;
+        color: var(--module-color);
+    }
+
+    &-cta {
+        justify-self: start;
+    }
+}
+
+.panel__aside {
+    gap: 1.25rem;
+}
+
+.panel__feedback-status .btn {
+    margin-top: .75rem;
+}
+
+
+
+
+
+@media (min-width: 576px) {
+    .panel__feedback {
+        gap: 1rem;
+
+        &-item {
+            padding: .75rem .9rem;
+        }
+    }
+}

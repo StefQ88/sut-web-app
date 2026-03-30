@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "../utils/colors" as *;
+@use "../utils/variables" as *;
+
+
+.unity-player {
+    position: absolute;
+    /* rellena al frame */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    display: block;
+}
+
+.unity-player__canvas,
+.unity-player canvas,
+.unity-canvas,
+#unity-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+.unity-player__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}

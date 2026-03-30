@@ -1,0 +1,205 @@
+@use "sass:map";
+@use "../utils/variables" as *;
+@use "../utils/colors" as *;
+
+.simulator {
+
+  --sim-h: 78vh;
+
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    text-align: center;
+    margin-bottom: .75rem;
+  }
+
+
+  &__header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    width: 100%;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--module-color, $primary-color);
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: 2rem;
+  }
+
+  &__controls-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+
+  &__timer {
+    display: flex;
+    align-items: center;
+
+    .panel__timer-chip {
+      margin: 0;
+
+    }
+  }
+
+
+  &__subtitle {
+    margin-top: .1rem;
+  }
+
+  &__chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .4rem .8rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: .95rem;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .06);
+      outline: 1px solid rgba(255, 255, 255, .10);
+      white-space: nowrap;
+    }
+
+    .icon--sm {
+      font-size: .9em;
+    }
+  }
+
+
+  &__unity-card {
+    min-height: var(--sim-h);
+    display: flex;
+    flex-direction: column;
+
+    >.card__content {
+      padding: 0;
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    > :not(.card__content) {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+  }
+
+  &__unity-frame {
+    position: relative;
+    width: 100%;
+    min-height: var(--sim-h);
+    border-radius: .75rem;
+    overflow: hidden;
+    background: #000;
+
+    > :not(#drawer-root) {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .75rem;
+    padding-right: clamp(1rem, 3vw, 2rem);
+  }
+
+  &__finish-button {
+    position: static;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+    /* peso visual */
+  }
+
+  @media (max-width: map.get($grid-breakpoints, sm)) {
+    &__footer {
+      justify-content: stretch;
+      padding-right: 0;
+    }
+
+    &__finish-button {
+      width: 100%;
+    }
+  }
+}
+
+
+@media (max-width: map.get($grid-breakpoints, lg)) {
+  .simulator {
+    --sim-h: 70vh;
+  }
+
+  .simulator__title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: map.get($grid-breakpoints, md)) {
+  .simulator {
+    --sim-h: 64vh;
+  }
+
+  .simulator__title {
+    font-size: 1.65rem;
+  }
+}
+
+@media (max-width: map.get($grid-breakpoints, sm)) {
+  .simulator {
+    --sim-h: 56vh;
+  }
+
+  .simulator__title {
+    font-size: 1.5rem;
+  }
+
+}
+
+.drawer {
+  position: fixed;
+  top: var(--app-header-h, 64px);
+  bottom: 0;
+  z-index: 10001;
+}
+
+.drawer-overlay,
+.drawer__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  top: var(--app-header-h, 64px);
+}
+
+.simulator__drawer-controls .drawer__header {
+  display: none;
+}
+
+.drawer:focus,
+.drawer:focus-visible,
+.drawer *:focus,
+.drawer *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

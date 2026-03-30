@@ -1,0 +1,69 @@
+@use "sass:map";
+
+
+
+$secondary-color: #10151F;
+$strong-secondary-color: #1F2533;
+
+
+
+$terciary-color: #333333;
+$terciary-color-hover: #272525;
+$active-terciary-color: #6c6c6a;
+
+$color-white: #FFFFFF;
+$color-white-secondary: #c4c0c0;
+
+
+$color-success: #198754;
+$color-success-hover: rgb(28, 69, 30);
+$color-warning: #e6b112ec;
+$color-warning-hover: #FFD54F;
+$color-danger: #bb2d2a;
+$color-danger-hover: #F44336;
+$color-action: #D93648;
+$color-action-hover: #b32e3d;
+
+$primary-color: #5E9B26;
+$primary-hover: #4B7E1E;
+$primary-light: #95D854;
+$primary-linear: linear-gradient(180deg, #78C038 0%, #5E9B26 100%);
+
+$primary-mid: #6FAB33;
+
+$accent: #0d6efd;
+$accent-hover: #3E698D;
+$accent-light: #A7C2D8;
+
+$icons: #dadac8;
+
+
+$primary-arado: #2DA44F;
+$primary-arado-light: #7FD78A;
+$primary-arado-hover: #258B41;
+$primary-arado-dark: #203526;
+
+$primary-disquera: #E68A00;
+$primary-disquera-light: #FFBF4D;
+$primary-disquera-hover: #C67600;
+$primary-disquera-dark: #3C280F;
+
+$primary-siembra: #E5A100;
+$primary-siembra-light: #FFD45C;
+$primary-siembra-hover: #C18700;
+$primary-siembra-dark: #3A2A12;
+
+$primary-riego: #2132af;
+$primary-riego-light: #7abce2;
+$primary-riego-hover: #19257C;
+$primary-riego-dark: #1E2135;
+
+$primary-fitosanitario: #238A7F;
+$primary-fitosanitario-light: #70e8d8;
+$primary-fitosanitario-hover: #197A71;
+$primary-fitosanitario-dark: #2B4643;
+
+
+$overlay-soft: rgba(0, 0, 0, .18);
+$overlay-medium: rgba(0, 0, 0, .35);
+$overlay-strong: rgba(0, 0, 0, .70);

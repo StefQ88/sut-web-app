@@ -1,0 +1,153 @@
+@use "../utils/colors" as *;
+@use "../utils/variables" as *;
+
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg,
+      lighten($primary-mid, 4%) 0%,
+      $primary-color 100%);
+  font-family: $font-secondary, "Poppins", sans-serif;
+
+
+
+  &__container {
+    min-height: var(--header-h, 64px);
+    padding-inline: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+
+  &__title {
+    color: inherit;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+  }
+
+
+  &__nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+
+  &__link,
+  .btn--inline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+
+    min-height: 44px;
+    padding: 0 .5rem;
+
+    color: inherit;
+    text-decoration: none;
+
+    font: inherit;
+
+    font-weight: 500;
+
+    letter-spacing: 0.3px;
+
+    &:hover,
+    &:visited {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+
+  &__link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+
+  .user-menu {
+    position: relative;
+  }
+
+  .user-dropdown {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    background: $secondary-color;
+    border: 1px solid $strong-secondary-color;
+    border-radius: .5rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    min-width: 200px;
+    padding: .4rem 0;
+    z-index: 1100;
+
+
+    font: inherit;
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 0;
+    }
+
+    a,
+    button {
+      display: block;
+      width: 100%;
+      padding: .6rem .9rem;
+      background: transparent;
+      border: 0;
+      color: $color-white;
+      text-decoration: none;
+
+      font: inherit;
+
+      cursor: pointer;
+      border-radius: .4rem;
+
+      &:hover {
+        background: $terciary-color-hover;
+        color: $primary-light;
+        text-decoration: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-warning;
+        outline-offset: 2px;
+      }
+    }
+  }
+}
